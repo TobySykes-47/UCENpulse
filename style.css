@@ -1,0 +1,18 @@
+.stepTarget {
+    border:1px solid #666;
+    padding:5px;
+    margin-bottom: 10px;
+}
+#targetBar {
+    margin-top: 10px;
+    height:20px;
+    background-color: pink;
+    padding: 2px 0 ;
+}
+
+
+#targetBar div {
+    height:20px;
+    background-color: yellow;
+    width:0
+}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Defines character encoding for correct text rendering -->
+    <meta charset="UTF-8">
+
+    <!-- Page title shown in the browser tab -->
+    <title>UCENPulse - Dashboard</title>
+
+    <!-- Internal CSS for basic page styling -->
+    <style>
+        /* Base font and spacing for the page */
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+        }
+
+        /* Styling for navigation links and buttons */
+        nav a,
+        nav button {
+            margin-right: 15px;
+            text-decoration: none;
+            padding: 5px 10px;
+            font-size: 16px;
+        }
+
+        /* Sets size and layout for the weekly chart */
+        #weeklyChart {
+            width: 100%;
+            max-width: 600px;
+            height: 400px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Page header containing title and navigation -->
+    <header>
+        <h1>Dashboard</h1>
+
+        <!-- Navigation links to other pages in the application -->
+        <nav>
+            <a href="steps.html">Steps</a>
+            <a href="activities.html">Activities</a>
+            <a href="home.html">Dashboard</a>
+
+            <!-- Logout button -->
+            <button id="logoutBtn">Logout</button>
+        </nav>
+    </header>
+
+    <!-- Canvas element used by Chart.js to render the bar chart -->
+    <canvas id="weeklyChart"></canvas>
+
+    <!-- Load Chart.js library from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+
+        // Clears stored user session and redirects to login page
+        document.getElementById("logoutBtn").addEventListener("click", () => {
+            localStorage.removeItem("ucenpulseUser");
+            window.location.href = "index.html"; // Redirect to login page
+        });
+
+        // Ensure the DOM is fully loaded before creating the chart
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // Get the drawing context from the canvas element
+            const ctx = document.getElementById("weeklyChart").getContext("2d");
+
+            // Create a new bar chart instance
+            new Chart(ctx, {
+                type: "bar", // Chart type
+
+                data: {
+                    // Labels for each day of the week
+                    labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+
+                    // Dataset containing step values
+                    datasets: [{
+                        label: "Steps",
+                        data: [5000, 7000, 6500, 8000, 9000, 4000, 7500],
+                        backgroundColor: "rgba(54, 162, 235, 0.7)"
+                    }]
+                },
+
+                options: {
+                    // Makes chart responsive to screen size
+                    responsive: true,
+
+                    plugins: {
+                        // Displays a title above the chart
+                        title: {
+                            display: true,
+                            text: "Weekly Steps"
+                        }
+                    },
+
+                    // Configuration for chart axes
+                    scales: {
+                        y: {
+                            beginAtZero: true // Ensures y-axis starts at zero
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

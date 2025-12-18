@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Character encoding for correct text rendering -->
+  <meta charset="UTF-8">
+
+  <!-- Page title shown in the browser tab -->
+  <title>Activity Log</title>
+
+  <!-- Internal CSS used for simple page styling -->
+  <style>
+    /* Sets base font and spacing for the page */
+    body { font-family: sans-serif; padding: 20px; }
+
+    /* Adds spacing between navigation links and buttons */
+    nav a, nav button { margin-right: 10px; }
+
+    /* Adds spacing between activity list items */
+    li { margin-bottom: 10px; }
+
+    /* Styles the delete button to indicate a destructive action */
+    .deleteBtn { margin-left: 10px; color: red; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+<!-- Page header containing title and navigation -->
+<header>
+  <h1>Activity Log</h1>
+
+  <!-- Navigation links to other pages in the application -->
+  <nav>
+    <a href="home.html">Dashboard</a>
+    <a href="steps.html">Steps</a>
+
+    <!-- Logout button -->
+    <button id="logoutBtn">Logout</button>
+  </nav>
+</header>
+
+<!-- Main content area -->
+<main>
+
+  <!-- Section for logging a new activity -->
+  <section>
+    <h2>Log a New Activity</h2>
+
+    <!-- Activity input form -->
+    <form id="activityForm">
+      <!-- Activity type input -->
+      <label>
+        Activity Type:
+        <input type="text" id="activityType" required>
+      </label><br>
+
+      <!-- Duration input (minimum 1 minute) -->
+      <label>
+        Duration (minutes):
+        <input type="number" id="activityDuration" required min="1">
+      </label><br>
+
+      <!-- Optional notes input -->
+      <label>
+        Notes:
+        <input type="text" id="activityNotes">
+      </label><br>
+
+      <!-- Submit button -->
+      <button type="submit">Add Activity</button>
+    </form>
+  </section>
+
+  <!-- Section displaying previously logged activities -->
+  <section>
+    <h2>Recent Activities</h2>
+
+    <!-- Activity list populated dynamically with JavaScript -->
+    <ul id="activityList"></ul>
+  </section>
+</main>
+
+<script>
+/* Ensure the DOM is fully loaded before running JavaScript */
+document.addEventListener("DOMContentLoaded", () => {
+
+  // Check if a logged-in user exists in localStorage
+  const user = localStorage.getItem("ucenpulseUser");
+
+  // Redirect to login page if user is not logged in
+  if (!user) window.location.href = "index.html";
+
+  // Logout button clears user data and redirects to login page
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    localStorage.removeItem("ucenpulseUser");
+    window.location.href = "index.html";
+  });
+
+  // Get references to the form and activity list
+  const form = document.getElementById("activityForm");
+  const list = document.getElementById("activityList");
+
+  // Load activities from localStorage or initialise an empty array
+  let activities = JSON.parse(localStorage.getItem("activities")) || [];
+
+  // Function to display activities on the page
+  function renderActivities() {
+    // Clear existing list
+    list.innerHTML = "";
+
+    // Reverse list so newest activities appear first
+    activities.slice().reverse().forEach((act, index) => {
+      const li = document.createElement("li");
+
+      // Create list item with activity details and delete button
+      li.innerHTML = `
+        ${act.type} - ${act.duration} mins${act.notes ? " (" + act.notes + ")" : ""}
+        <button class="deleteBtn" data-index="${index}">Delete</button>
+      `;
+
+      // Add list item to the page
+      list.appendChild(li);
+    });
+
+    // Attach delete functionality to each delete button
+    document.querySelectorAll(".deleteBtn").forEach(btn => {
+      btn.addEventListener("click", deleteActivity);
+    });
+  }
+
+  // Function to delete an activity
+  function deleteActivity(e) {
+    // Get activity index from button data attribute
+    const index = e.target.dataset.index;
+
+    // Remove activity from array
+    activities.splice(index, 1);
+
+    // Save updated array to localStorage
+    localStorage.setItem("activities", JSON.stringify(activities));
+
+    // Re-render activity list
+    renderActivities();
+  }
+
+  // Handle activity form submission
+  form.addEventListener("submit", e => {
+    e.preventDefault(); // Prevent page reload
+
+    // Get input values
+    const type = document.getElementById("activityType").value.trim();
+    const duration = Number(document.getElementById("activityDuration").value);
+    const notes = document.getElementById("activityNotes").value.trim();
+
+    // Basic validation to prevent empty inputs
+    if (!type || !duration) return;
+
+    // Add new activity to array
+    activities.push({ type, duration, notes });
+
+    // Save updated activities to localStorage
+    localStorage.setItem("activities", JSON.stringify(activities));
+
+    // Update UI and reset form
+    renderActivities();
+    form.reset();
+  });
+
+  // Initial render of activities on page load
+  renderActivities();
+});
+</script>
+
+</body>
+</html>

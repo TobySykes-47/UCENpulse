@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Defines character encoding to ensure correct text rendering -->
+    <meta charset="UTF-8">
+
+    <!-- Ensures the page is responsive on mobile and different screen sizes -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Title displayed in the browser tab -->
+    <title>UCENPulse - Login</title>
+
+    <!-- External stylesheet for consistent application styling -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Page header containing application title -->
+    <header>
+        <h1>UCENPulse</h1>
+    </header>
+
+    <!-- Main content area -->
+    <main>
+        <!-- Login section for student authentication -->
+        <section id="loginSection">
+            <h2>Student Login</h2>
+
+            <!-- Instructional text for test login access -->
+            <h3>For testing purposes please use the login: ucenpulseUser</h3>
+
+            <!-- Login form with accessibility support -->
+            <form id="loginForm" aria-label="Login form">
+
+                <!-- Username input label -->
+                <label for="username">Name</label>
+
+                <!-- Username input field -->
+                <input type="text" id="username" required autocomplete="off">
+
+                <!-- Submit button to log in -->
+                <button type="submit">Login</button>
+
+                <!-- Area for displaying login feedback messages -->
+                <p id="loginMessage" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <!-- External JavaScript file handling login logic -->
+    <script src="app.js"></script>
+</body>
+</html>

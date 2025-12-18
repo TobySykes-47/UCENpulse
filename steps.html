@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Defines the character encoding for correct text display -->
+  <meta charset="UTF-8">
+
+  <!-- Ensures the page is responsive across different screen sizes -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Page title shown in the browser tab -->
+  <title>UCENPulse - Steps</title>
+
+  <!-- External stylesheet for consistent styling across the application -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Page header containing the app title and navigation -->
+  <header>
+    <h1>UCENPulse</h1>
+
+    <!-- Navigation menu for moving between pages -->
+    <nav>
+      <a href="home.html">Home</a>
+
+      <!-- Indicates the current active page for accessibility -->
+      <a href="steps.html" aria-current="page">Steps</a>
+
+      <!-- Button to log the user out -->
+      <button id="logoutBtn">Logout</button>
+    </nav>
+  </header>
+
+  <!-- Main content area -->
+  <main>
+    <!-- Page heading -->
+    <h2>Step Counter</h2>
+
+    <!-- Section displaying the current step count -->
+    <section class="stepDisplay" aria-live="polite">
+      <h3>Steps Today</h3>
+      <p>
+        <!-- Span updated dynamically using JavaScript -->
+        <span id="stepsValue">0</span> steps
+      </p>
+    </section>
+
+    <!-- Section displaying the daily step target -->
+    <section class="stepTarget">
+      Step Target:
+      <span id="stepTarget">10000</span>
+    </section>
+
+    <!-- Form for entering the user's step count -->
+    <form id="stepForm">
+      <label for="stepCount">Enter your step count</label>
+
+      <!-- Numeric input for step count -->
+      <input type="number" id="stepCount" name="stepCount">
+
+      <!-- Submit button for step entry -->
+      <button type="submit">Submit</button>
+    </form>
+
+    <!-- Section for displaying messages or target information dynamically -->
+    <section id="targets"></section>
+
+    <!-- Visual progress bar representing progress toward the step target -->
+    <section id="targetBar">
+      <div></div>
+    </section>
+  </main>
+
+  <!-- External JavaScript file handling step logic -->
+  <script src="steps.js"></script>
+</body>
+
+</html>
